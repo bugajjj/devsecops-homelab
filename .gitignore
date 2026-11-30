@@ -1,0 +1,99 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.template
+.aws/
+.azure/
+.kube/
+credentials
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+secrets/
+*.secret
+*.secrets
+
+# Terraform / OpenTofu local state and generated files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.example.tfvars
+!*.example.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Keep dependency lock files versioned when tooling is introduced.
+
+# Local tooling and generated output
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.log
+tmp/
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Sensitive local artifacts: keep real values here, examples elsewhere.
+.local/
+.ssh/
+id_dsa
+id_dsa.*
+id_ecdsa
+id_ecdsa.*
+id_ecdsa_sk
+id_ecdsa_sk.*
+id_ed25519_sk
+id_ed25519_sk.*
+ssh_config
+ssh_config.local
+!ssh_config.example
+!ssh_config.template
+
+# Tailscale runtime state may contain device credentials.
+tailscaled.state
+tailscaled.state.*
+tailscale.state
+tailscale.state.*
+
+# Local Kubernetes access configuration.
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+!kubeconfig.example
+!kubeconfig.template
+!*.example.kubeconfig
+!*.template.kubeconfig
+
+# Packet captures and VM backup artifacts.
+*.pcap
+*.pcapng
+*.cap
+*.vma
+*.vma.*
+vzdump-*.tar
+vzdump-*.tar.*
+
+# Saved Terraform / OpenTofu plans; use these names or .local/.
+*.plan
+!*.plan.example
+!*.plan.template
