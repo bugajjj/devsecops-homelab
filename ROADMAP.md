@@ -1,52 +1,64 @@
 # Roadmap
 
-Completed infrastructure outcomes below are reported from Day 01 notes. They have not been independently retested for this repository. Planned work does not represent deployed capabilities, and no delivery dates are committed.
+Completed outcomes are based on reported work and supplied validation evidence from Day 01 and Day 02. They have not been independently retested for this repository. Planned work does not represent deployed capabilities, and no delivery dates are committed.
 
 ## Completed
 
-### Implementation - reported Day 01 foundation
+### Implementation - Day 01 foundation
 
 - [x] Install Proxmox on the repurposed ASUS VivoPC with a dedicated SSD and HDD.
 - [x] Configure package repositories and update the operating system.
 - [x] Configure Tailscale remote access.
 
-### Validation - reported Day 01 checks
+### Implementation - Day 02 provisioning
 
-- [x] Verify the running kernel and disk health; detailed evidence remains to be recorded.
-- [x] Verify remote connectivity through Tailscale; this does not establish public exposure or access-policy validation.
+- [x] Configure a mounted HDD directory storage for backups, ISO images and container templates.
+- [x] Establish a scoped Proxmox API service account and privilege-separated token.
+- [x] Import the hypervisor CA and use certificate-validated API connectivity from WSL.
+- [x] Prepare an Ubuntu Cloud-Init template and Terraform configuration.
+- [x] Provision the first management VM using Terraform.
 
-### Documentation and repository safeguards
+### Validation - reported and observed
 
-- [x] Establish project rules, documentation structure and templates.
-- [x] Record the Day 01 journal, architecture diagram and accepted hypervisor and remote-access decisions.
-- [x] Document troubleshooting challenges, trade-offs and missing evidence.
+- [x] Verify the running kernel and basic disk-health status; detailed health evidence remains to be recorded.
+- [x] Verify management connectivity through Tailscale.
+- [x] Verify TLS certificate validation and scoped API authentication.
+- [x] Run Terraform initialization, validation, plan and successful apply.
+- [x] Verify guest boot, DHCP, SSH login, Cloud-Init completion and sudo access.
+- [x] Record reported backup execution; backup scope, task log and restoration remain unverified.
+
+### Documentation
+
+- [x] Establish repository rules, documentation structure and templates.
+- [x] Document Day 01 foundation and decisions, and Day 02 provisioning evidence and decisions.
+- [x] Document the current logical architecture and Terraform execution guidance.
 - [x] Add targeted ignore rules and a dedicated local-artifact directory policy.
 
 ## Planned
 
 ### Implementation
 
-- [ ] Select and provision future guest workloads; none are documented as deployed.
-- [ ] Capture suitable infrastructure configuration as code and automate provisioning.
-- [ ] Define and implement secret handling and management access controls after reviewing the existing configuration.
-- [ ] Implement backups and appropriate observability after requirements are defined.
-- [ ] Automate quality and security checks appropriate to the eventual infrastructure code.
+- [ ] Configure the first guest with Ansible; install and validate QEMU Guest Agent before enabling it in Terraform.
+- [ ] Replace the temporary root SSH jump with a scoped remote guest management path.
+- [ ] Automate reproducible template construction and generalize VM provisioning where appropriate.
+- [ ] Define secret rotation and protected state management, including evaluating a remote backend.
+- [ ] Build a lightweight Kubernetes cluster, CI/CD and GitOps workflows.
+- [ ] Add monitoring, security tooling and infrastructure quality checks appropriate to the host capacity.
+- [ ] Add off-host backup protection.
 
 ### Documentation
 
-- [ ] Confirm missing dates, original selection criteria, hardware inventory and storage roles.
-- [ ] Expand learning objectives, resource constraints and workload success criteria.
-- [ ] Document a threat model and review public-documentation boundaries.
-- [ ] Record sanitized repository choices, access configuration and validation evidence.
-- [ ] Document provisioning prerequisites, maintenance, teardown and recovery procedures.
-- [ ] Define backup and recovery requirements.
-- [ ] Continue journal and troubleshooting records; draft technical posts from documented work.
+- [ ] Confirm missing preparation dates, hardware details, selection criteria and retained checksum evidence.
+- [ ] Document a threat model, publication boundaries, token lifecycle and recovery access.
+- [ ] Document teardown, guest configuration management and backup/recovery procedures.
+- [ ] Continue engineering journal and technical post drafts.
 
 ### Validation
 
-- [ ] Assess public management-port exposure with a defined scope and sanitized evidence; no independent assessment is recorded.
-- [ ] Validate access policy, device revocation and recovery access.
-- [ ] Retain sanitized evidence for version, update and disk-health checks.
-- [ ] Verify automated provisioning and reproducibility.
-- [ ] Test backup restoration and failure recovery.
-- [ ] Validate future workloads and review publication artifacts for sensitive information.
+- [x] Verify post-apply Terraform plan returns exit code 0.
+- [ ] Capture post-reboot SSH evidence.
+- [ ] Verify controlled recreation of a disposable guest and reproducibility from a clean setup.
+- [ ] Review effective authorization with negative tests and validate access policy, device revocation and recovery access.
+- [ ] Assess public management-port exposure with a defined scope and sanitized evidence.
+- [ ] Retain detailed disk-health and update evidence; test VM backup restoration and failure recovery.
+- [ ] Review publication artifacts for sensitive information and validate future workloads.

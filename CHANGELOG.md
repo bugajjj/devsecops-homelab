@@ -4,6 +4,14 @@ Entries describe completed repository changes. Planned work belongs in [ROADMAP.
 
 ## Unreleased
 
+### Day 02 - secure Terraform provisioning
+
+- Document the first Terraform-managed Ubuntu VM, the observed deployment result and guest validation.
+- Record decisions for Cloud-Init provisioning and scoped API access with verified TLS.
+- Document the mounted HDD storage, reported backup execution and remaining recovery validation.
+- Update the architecture and roadmap to reflect implemented guest provisioning and explicitly pending checks.
+- Add Terraform execution guidance, synthetic example inputs and API connectivity/TLS troubleshooting notes.
+
 ### Added
 
 - Day 01 engineering journal covering the Proxmox foundation, reported validation, troubleshooting and lessons learned.
