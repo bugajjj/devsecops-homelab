@@ -97,3 +97,6 @@ vzdump-*.tar.*
 *.plan
 !*.plan.example
 !*.plan.template
+
+# Sanitized Terraform example configuration
+!terraform/example.tfvars

@@ -4,11 +4,11 @@ A personal engineering lab for learning how to design, automate, secure and oper
 
 ## Current status
 
-Day 01 established the physical host and remote management foundation: a repurposed ASUS VivoPC with a dedicated SSD and HDD, with historical Day 01 inventory of Proxmox VE 9.3.1 and verified running kernel `7.0.14-31-pve`. These versions do not establish the current patch status. Package repositories were configured, the operating system was updated, disk health was checked, and remote connectivity through Tailscale was reported verified. Public management-port exposure has not been independently assessed; exposure assessment and access-policy validation remain pending.
+Day 01 established the physical Proxmox host and Tailscale remote management foundation. Day 02 added a dedicated HDD directory storage, scoped API access, certificate-validated management connectivity and the first Terraform-provisioned Ubuntu management VM using a Cloud-Init template. The first apply created one resource in 27 seconds; guest boot, initialization and SSH login were observed.
 
-These outcomes are recorded from my Day 01 notes; raw diagnostic output and exact configuration are not included. No infrastructure code or guest workloads are documented yet. Reproducible provisioning, backup and recovery, and access-policy validation remain future work. Repository visibility and publication have not been verified.
+Historical inventory and measured results are documented in the journals, not presented as a current patch or security audit. Backup execution was reported but restore testing remains pending. The post-apply plan confirmed no drift. Controlled recreation, access-policy validation and public management-port exposure assessment remain open. No publication or deployment beyond the reported work is assumed.
 
-Start with the [Day 01 journal](docs/journal/day-01-proxmox-foundation.md) and [current architecture](docs/architecture/current-architecture.md). The accepted decisions are [Proxmox as hypervisor](docs/decisions/0001-proxmox-as-hypervisor.md) and [Tailscale for remote access](docs/decisions/0002-tailscale-for-remote-access.md). The [roadmap](ROADMAP.md) remains a high-level plan rather than an inventory of deployed capabilities; the [changelog](CHANGELOG.md) records repository changes.
+Start with the [Day 01 journal](docs/journal/day-01-proxmox-foundation.md), [Day 02 journal](docs/journal/day-02-terraform-provisioning.md) and [current architecture](docs/architecture/current-architecture.md). Review the [decision records](docs/decisions/), [Terraform runbook](terraform/README.md), [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md).
 
 ## Engineering approach
 
@@ -22,6 +22,7 @@ Start with the [Day 01 journal](docs/journal/day-01-proxmox-foundation.md) and [
 
 | Path | Purpose |
 | --- | --- |
+| [terraform/](terraform/) | Declarative VM provisioning and local execution guidance |
 | [docs/journal/](docs/journal/) | Day-numbered engineering notes, outcomes and lessons |
 | [docs/architecture/](docs/architecture/) | System context, boundaries and architecture |
 | [docs/decisions/](docs/decisions/) | Architecture decision records |
